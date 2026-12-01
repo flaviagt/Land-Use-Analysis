@@ -398,7 +398,7 @@ def f6(df, out):
     headline(fig, "Where burned forest went: most of it turned to scrub within two years, and some later to oil palm",
              "Flows between land-cover classes for the same points in 2014, 2016, 2019 and 2024 (flicker-smoothed)")
     layout(fig)
-    fig.savefig(out / "F6_paths_alluvial.png"); plt.close(fig)
+    fig.savefig(out / "F6_backup_alluvial.png"); plt.close(fig)
 
     # backup: cleaned top-path table (burned forest and scrub)
     db = d[d.group == "burned"].copy()
@@ -410,6 +410,36 @@ def f6(df, out):
             fh.write(s.to_string() + "\n\n")
 
 
+def f6s(df, out):
+    """One message: what burned forest turned into, every two years."""
+    d = nat(df); g = d[(d.lc_2014 == 1) & (d.group == "burned")]
+    yrs = [2014, 2016, 2018, 2020, 2022, 2024]
+    cls = [("Forest", [1]), ("Scrub", [2]), ("Oil palm", [3]), ("Other", [4, 5, 6])]
+    fig, ax = plt.subplots(figsize=(10, 5.0))
+    rows = []
+    for x, y in enumerate(yrs):
+        bottom = 0
+        for name, codes in cls:
+            v = 100 * g[f"s_{y}"].isin(codes).mean()
+            ax.bar(x, v, bottom=bottom, width=0.62, color=C[name], edgecolor="white", lw=1.5)
+            if v >= 5:
+                ax.text(x, bottom + v / 2, f"{v:.0f}%", ha="center", va="center", fontsize=10.5,
+                        color="white" if name != "Other" else INK, weight="bold")
+            rows.append(dict(year=y, land_cover=name, pct=round(v, 1)))
+            bottom += v
+    ax.set_xticks(range(len(yrs)), [f"{y}\n(before fire)" if y == 2014 else str(y) for y in yrs], fontsize=11)
+    ax.set_ylim(0, 100); ax.set_ylabel("% of the burned forest"); ax.grid(False)
+    for name, _ in cls[::-1]:
+        pass
+    hs = [plt.Rectangle((0, 0), 1, 1, color=C[c]) for c, _ in cls]
+    ax.legend(hs, [c for c, _ in cls], ncol=4, loc="upper center", bbox_to_anchor=(0.5, -0.14), fontsize=10.5)
+    headline(fig, "What burned forest turned into: mostly scrub within two years, then slowly some oil palm",
+             f"The same {len(g):,} forest points that burned in 2015, followed every two years.")
+    layout(fig)
+    fig.savefig(out / "F6_burned_forest_over_time.png"); plt.close(fig)
+    pd.DataFrame(rows).to_csv(out / "F6_burned_forest_over_time.csv", index=False)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("csv", nargs="+")
@@ -419,5 +449,5 @@ if __name__ == "__main__":
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(exist_ok=True, parents=True)
     df = match(load(a.csv))
-    f1(a.fullres, a.grid, out); f2(df, out); f3(df, out); f3a(df, out); f3b(df, out); f4(df, out); f5(df, out); f6(df, out)
+    f1(a.fullres, a.grid, out); f2(df, out); f3(df, out); f3a(df, out); f3b(df, out); f4(df, out); f5(df, out); f6(df, out); f6s(df, out)
     print("saved to", out.resolve())
