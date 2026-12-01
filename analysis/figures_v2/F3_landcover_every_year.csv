@@ -1,0 +1,181 @@
+start_2014,outcome,group,year,pct,ci95
+forest,Forest,unburned,2010,98.43,0.58
+forest,Forest,unburned,2011,98.9,0.49
+forest,Forest,unburned,2012,99.31,0.39
+forest,Forest,unburned,2013,99.72,0.25
+forest,Forest,unburned,2014,100.0,0.02
+forest,Forest,unburned,2015,92.84,1.21
+forest,Forest,unburned,2016,84.66,1.69
+forest,Forest,unburned,2017,81.36,1.82
+forest,Forest,unburned,2018,79.97,1.87
+forest,Forest,unburned,2019,78.98,1.91
+forest,Forest,unburned,2020,78.77,1.91
+forest,Forest,unburned,2021,78.29,1.93
+forest,Forest,unburned,2022,77.82,1.94
+forest,Forest,unburned,2023,76.27,1.99
+forest,Forest,unburned,2024,75.65,2.01
+forest,Forest,burned,2010,97.78,0.63
+forest,Forest,burned,2011,98.94,0.44
+forest,Forest,burned,2012,99.42,0.33
+forest,Forest,burned,2013,99.81,0.19
+forest,Forest,burned,2014,100.0,0.0
+forest,Forest,burned,2015,65.12,2.05
+forest,Forest,burned,2016,40.09,2.11
+forest,Forest,burned,2017,22.87,1.81
+forest,Forest,burned,2018,16.64,1.6
+forest,Forest,burned,2019,14.81,1.53
+forest,Forest,burned,2020,15.68,1.57
+forest,Forest,burned,2021,16.55,1.6
+forest,Forest,burned,2022,18.09,1.66
+forest,Forest,burned,2023,18.67,1.68
+forest,Forest,burned,2024,20.98,1.75
+forest,Scrub,unburned,2010,1.3,0.53
+forest,Scrub,unburned,2011,0.86,0.43
+forest,Scrub,unburned,2012,0.5,0.33
+forest,Scrub,unburned,2013,0.16,0.19
+forest,Scrub,unburned,2014,0.0,0.0
+forest,Scrub,unburned,2015,2.62,0.75
+forest,Scrub,unburned,2016,6.71,1.17
+forest,Scrub,unburned,2017,8.43,1.3
+forest,Scrub,unburned,2018,9.06,1.34
+forest,Scrub,unburned,2019,9.49,1.37
+forest,Scrub,unburned,2020,8.79,1.32
+forest,Scrub,unburned,2021,8.67,1.32
+forest,Scrub,unburned,2022,8.47,1.3
+forest,Scrub,unburned,2023,9.43,1.37
+forest,Scrub,unburned,2024,9.44,1.37
+forest,Scrub,burned,2010,1.64,0.55
+forest,Scrub,burned,2011,0.63,0.34
+forest,Scrub,burned,2012,0.29,0.23
+forest,Scrub,burned,2013,0.1,0.13
+forest,Scrub,burned,2014,0.0,0.0
+forest,Scrub,burned,2015,31.16,1.99
+forest,Scrub,burned,2016,49.98,2.15
+forest,Scrub,burned,2017,62.04,2.09
+forest,Scrub,burned,2018,65.99,2.04
+forest,Scrub,burned,2019,66.04,2.04
+forest,Scrub,burned,2020,62.42,2.08
+forest,Scrub,burned,2021,61.41,2.1
+forest,Scrub,burned,2022,59.29,2.11
+forest,Scrub,burned,2023,58.13,2.12
+forest,Scrub,burned,2024,55.28,2.14
+forest,Oil palm,unburned,2010,0.0,0.02
+forest,Oil palm,unburned,2011,0.0,0.02
+forest,Oil palm,unburned,2012,0.0,0.02
+forest,Oil palm,unburned,2013,0.0,0.0
+forest,Oil palm,unburned,2014,0.0,0.0
+forest,Oil palm,unburned,2015,3.73,0.89
+forest,Oil palm,unburned,2016,7.32,1.22
+forest,Oil palm,unburned,2017,8.42,1.3
+forest,Oil palm,unburned,2018,8.97,1.34
+forest,Oil palm,unburned,2019,9.38,1.36
+forest,Oil palm,unburned,2020,9.77,1.39
+forest,Oil palm,unburned,2021,10.14,1.41
+forest,Oil palm,unburned,2022,10.54,1.44
+forest,Oil palm,unburned,2023,11.02,1.46
+forest,Oil palm,unburned,2024,11.08,1.47
+forest,Oil palm,burned,2010,0.05,0.09
+forest,Oil palm,burned,2011,0.0,0.0
+forest,Oil palm,burned,2012,0.0,0.0
+forest,Oil palm,burned,2013,0.0,0.0
+forest,Oil palm,burned,2014,0.0,0.0
+forest,Oil palm,burned,2015,1.35,0.5
+forest,Oil palm,burned,2016,5.16,0.95
+forest,Oil palm,burned,2017,8.25,1.18
+forest,Oil palm,burned,2018,9.94,1.29
+forest,Oil palm,burned,2019,11.63,1.38
+forest,Oil palm,burned,2020,13.36,1.46
+forest,Oil palm,burned,2021,13.94,1.49
+forest,Oil palm,burned,2022,14.52,1.52
+forest,Oil palm,burned,2023,16.02,1.58
+forest,Oil palm,burned,2024,16.16,1.58
+scrub,Forest,unburned,2010,6.71,1.04
+scrub,Forest,unburned,2011,4.62,0.88
+scrub,Forest,unburned,2012,2.84,0.69
+scrub,Forest,unburned,2013,1.57,0.52
+scrub,Forest,unburned,2014,0.0,0.0
+scrub,Forest,unburned,2015,0.9,0.39
+scrub,Forest,unburned,2016,1.75,0.55
+scrub,Forest,unburned,2017,3.13,0.73
+scrub,Forest,unburned,2018,3.97,0.82
+scrub,Forest,unburned,2019,4.41,0.86
+scrub,Forest,unburned,2020,5.85,0.98
+scrub,Forest,unburned,2021,6.46,1.03
+scrub,Forest,unburned,2022,7.14,1.07
+scrub,Forest,unburned,2023,7.09,1.07
+scrub,Forest,unburned,2024,7.36,1.09
+scrub,Forest,burned,2010,4.23,0.39
+scrub,Forest,burned,2011,3.53,0.35
+scrub,Forest,burned,2012,2.87,0.32
+scrub,Forest,burned,2013,1.82,0.26
+scrub,Forest,burned,2014,0.0,0.0
+scrub,Forest,burned,2015,0.0,0.0
+scrub,Forest,burned,2016,0.04,0.04
+scrub,Forest,burned,2017,0.15,0.07
+scrub,Forest,burned,2018,0.27,0.1
+scrub,Forest,burned,2019,0.45,0.13
+scrub,Forest,burned,2020,0.81,0.17
+scrub,Forest,burned,2021,1.17,0.21
+scrub,Forest,burned,2022,1.55,0.24
+scrub,Forest,burned,2023,1.82,0.26
+scrub,Forest,burned,2024,2.31,0.29
+scrub,Scrub,unburned,2010,87.61,1.38
+scrub,Scrub,unburned,2011,90.95,1.2
+scrub,Scrub,unburned,2012,95.11,0.9
+scrub,Scrub,unburned,2013,97.51,0.65
+scrub,Scrub,unburned,2014,99.96,0.08
+scrub,Scrub,unburned,2015,96.0,0.82
+scrub,Scrub,unburned,2016,91.8,1.15
+scrub,Scrub,unburned,2017,88.27,1.34
+scrub,Scrub,unburned,2018,86.54,1.43
+scrub,Scrub,unburned,2019,84.81,1.5
+scrub,Scrub,unburned,2020,81.33,1.63
+scrub,Scrub,unburned,2021,80.28,1.66
+scrub,Scrub,unburned,2022,78.05,1.73
+scrub,Scrub,unburned,2023,77.15,1.75
+scrub,Scrub,unburned,2024,76.24,1.78
+scrub,Scrub,burned,2010,89.85,0.58
+scrub,Scrub,burned,2011,91.8,0.53
+scrub,Scrub,burned,2012,94.25,0.45
+scrub,Scrub,burned,2013,96.74,0.34
+scrub,Scrub,burned,2014,100.0,0.0
+scrub,Scrub,burned,2015,98.26,0.25
+scrub,Scrub,burned,2016,94.73,0.43
+scrub,Scrub,burned,2017,91.91,0.52
+scrub,Scrub,burned,2018,90.49,0.56
+scrub,Scrub,burned,2019,89.01,0.6
+scrub,Scrub,burned,2020,86.86,0.65
+scrub,Scrub,burned,2021,85.33,0.68
+scrub,Scrub,burned,2022,83.81,0.71
+scrub,Scrub,burned,2023,83.0,0.72
+scrub,Scrub,burned,2024,82.04,0.74
+scrub,Oil palm,unburned,2010,0.11,0.14
+scrub,Oil palm,unburned,2011,0.1,0.13
+scrub,Oil palm,unburned,2012,0.05,0.09
+scrub,Oil palm,unburned,2013,0.01,0.03
+scrub,Oil palm,unburned,2014,0.0,0.0
+scrub,Oil palm,unburned,2015,1.5,0.51
+scrub,Oil palm,unburned,2016,2.76,0.68
+scrub,Oil palm,unburned,2017,3.45,0.76
+scrub,Oil palm,unburned,2018,3.82,0.8
+scrub,Oil palm,unburned,2019,4.19,0.84
+scrub,Oil palm,unburned,2020,4.89,0.9
+scrub,Oil palm,unburned,2021,5.32,0.94
+scrub,Oil palm,unburned,2022,5.55,0.96
+scrub,Oil palm,unburned,2023,5.91,0.99
+scrub,Oil palm,unburned,2024,5.94,0.99
+scrub,Oil palm,burned,2010,0.0,0.0
+scrub,Oil palm,burned,2011,0.0,0.0
+scrub,Oil palm,burned,2012,0.0,0.0
+scrub,Oil palm,burned,2013,0.0,0.0
+scrub,Oil palm,burned,2014,0.0,0.0
+scrub,Oil palm,burned,2015,0.39,0.12
+scrub,Oil palm,burned,2016,1.31,0.22
+scrub,Oil palm,burned,2017,1.82,0.26
+scrub,Oil palm,burned,2018,2.2,0.28
+scrub,Oil palm,burned,2019,2.52,0.3
+scrub,Oil palm,burned,2020,2.93,0.32
+scrub,Oil palm,burned,2021,3.23,0.34
+scrub,Oil palm,burned,2022,3.57,0.36
+scrub,Oil palm,burned,2023,4.07,0.38
+scrub,Oil palm,burned,2024,4.1,0.38

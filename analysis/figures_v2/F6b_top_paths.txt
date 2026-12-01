@@ -1,0 +1,22 @@
+Burned in 2015, forest in 2014: most common paths 2014-2024 (2015 fire itself not shown)
+path
+Forest > Scrub                                      19.9
+Forest > Scrub > 🔥 burned again                     16.4
+Forest > 🔥 burned again > Scrub                     13.1
+Forest                                               8.5
+Forest > Oil palm                                    7.6
+Forest > 🔥 burned again > Scrub > Forest             3.6
+Forest > Scrub > Forest                              2.9
+Forest > 🔥 burned again > Scrub > 🔥 burned again     2.8
+
+Burned in 2015, scrub in 2014: most common paths 2014-2024 (2015 fire itself not shown)
+path
+Scrub                                         45.5
+Scrub > 🔥 burned again                        33.7
+Scrub > Oil palm                               3.0
+Scrub > Other                                  2.5
+Scrub > Other agriculture                      2.0
+Scrub > Forest                                 1.8
+Scrub > 🔥 burned again > Other                 1.6
+Scrub > Other agriculture > 🔥 burned again     1.4
+

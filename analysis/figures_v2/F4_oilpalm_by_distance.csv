@@ -1,0 +1,13 @@
+start_2014,group,band,pct,ci95,n
+forest,burned,0-2,37.5,3.6,714
+forest,burned,2-5,10.2,2.6,511
+forest,burned,5+,1.8,0.9,848
+forest,unburned,0-2,25.5,4.4,2767
+forest,unburned,2-5,7.8,2.8,3198
+forest,unburned,5+,0.8,0.4,19605
+scrub,burned,0-2,16.0,1.5,2359
+scrub,burned,2-5,2.0,0.6,2226
+scrub,burned,5+,0.1,0.1,5882
+scrub,unburned,0-2,23.7,2.4,2724
+scrub,unburned,2-5,2.1,1.1,1621
+scrub,unburned,5+,0.2,0.3,2072

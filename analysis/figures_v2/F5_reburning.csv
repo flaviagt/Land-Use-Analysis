@@ -1,0 +1,67 @@
+panel,group,year,pct
+annual,unburned,2010,1.71
+annual,unburned,2011,2.33
+annual,unburned,2012,9.14
+annual,unburned,2013,1.89
+annual,unburned,2014,12.83
+annual,unburned,2015,
+annual,unburned,2016,2.32
+annual,unburned,2017,0.11
+annual,unburned,2018,2.32
+annual,unburned,2019,5.71
+annual,unburned,2020,0.39
+annual,unburned,2021,0.37
+annual,unburned,2022,0.69
+annual,unburned,2023,3.86
+annual,unburned,2024,0.25
+annual,burned,2010,1.05
+annual,burned,2011,4.46
+annual,burned,2012,10.27
+annual,burned,2013,2.67
+annual,burned,2014,12.25
+annual,burned,2015,
+annual,burned,2016,16.56
+annual,burned,2017,1.1
+annual,burned,2018,6.83
+annual,burned,2019,20.96
+annual,burned,2020,1.95
+annual,burned,2021,0.83
+annual,burned,2022,0.87
+annual,burned,2023,11.23
+annual,burned,2024,1.02
+cumulative,"Burned 2015, had burned before",2016,12.07
+cumulative,"Burned 2015, had burned before",2017,13.09
+cumulative,"Burned 2015, had burned before",2018,24.8
+cumulative,"Burned 2015, had burned before",2019,47.4
+cumulative,"Burned 2015, had burned before",2020,48.03
+cumulative,"Burned 2015, had burned before",2021,48.45
+cumulative,"Burned 2015, had burned before",2022,48.85
+cumulative,"Burned 2015, had burned before",2023,56.05
+cumulative,"Burned 2015, had burned before",2024,56.28
+cumulative,"Burned 2015, first fire",2016,18.0
+cumulative,"Burned 2015, first fire",2017,18.22
+cumulative,"Burned 2015, first fire",2018,22.21
+cumulative,"Burned 2015, first fire",2019,36.43
+cumulative,"Burned 2015, first fire",2020,36.86
+cumulative,"Burned 2015, first fire",2021,36.97
+cumulative,"Burned 2015, first fire",2022,37.06
+cumulative,"Burned 2015, first fire",2023,40.25
+cumulative,"Burned 2015, first fire",2024,40.43
+cumulative,"Not burned, had burned before",2016,3.83
+cumulative,"Not burned, had burned before",2017,4.16
+cumulative,"Not burned, had burned before",2018,11.23
+cumulative,"Not burned, had burned before",2019,24.58
+cumulative,"Not burned, had burned before",2020,24.91
+cumulative,"Not burned, had burned before",2021,25.63
+cumulative,"Not burned, had burned before",2022,25.98
+cumulative,"Not burned, had burned before",2023,30.9
+cumulative,"Not burned, had burned before",2024,30.9
+cumulative,"Not burned, no earlier fire",2016,1.84
+cumulative,"Not burned, no earlier fire",2017,1.88
+cumulative,"Not burned, no earlier fire",2018,2.5
+cumulative,"Not burned, no earlier fire",2019,4.86
+cumulative,"Not burned, no earlier fire",2020,4.98
+cumulative,"Not burned, no earlier fire",2021,4.98
+cumulative,"Not burned, no earlier fire",2022,5.12
+cumulative,"Not burned, no earlier fire",2023,6.33
+cumulative,"Not burned, no earlier fire",2024,6.36
