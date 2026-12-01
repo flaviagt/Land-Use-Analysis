@@ -440,6 +440,77 @@ def f6s(df, out):
     pd.DataFrame(rows).to_csv(out / "F6_burned_forest_over_time.csv", index=False)
 
 
+def f3_split(df, out):
+    """Of the land that was forest in 2014: how many points out of 100 are still forest each year,
+    split by whether the burned forest burned again after 2015."""
+    d = nat(df); sub = d[d.lc_2014 == 1]
+    b = sub[sub.group == "burned"]
+    again = b[[f"burn_{y}" for y in POST]].sum(axis=1) > 0
+    groups = [("Did not burn in 2015 (comparable forest)", sub[sub.group == "unburned"], GREY, "--"),
+              ("Burned in 2015 only, never again", b[~again], ORANGE, "-"),
+              ("Burned in 2015 and again later", b[again], "#8c2d04", ":")]
+    fig, ax = plt.subplots(figsize=(10.5, 5.2))
+    rows = []
+    for lab, g, col, ls in groups:
+        m, h = series(g, 1)
+        n = len(g) if g.group.iloc[0] == "burned" else None
+        ax.fill_between(YEARS, m - h, m + h, color=col, alpha=0.13, lw=0)
+        ax.plot(YEARS, m, ls, color=col, lw=3)
+        cnt = f"  ({round(m[-1] / 100 * n):,} of {n:,} points)" if n else ""
+        ax.text(2024.3, m[-1], f"{m[-1]:.0f}%  {lab}{cnt}", color=col, va="center", fontsize=10, weight="bold")
+        rows += [dict(group=lab, year=y, pct_still_forest=round(v, 1)) for y, v in zip(YEARS, m)]
+    ax.axvspan(2014.5, 2015.5, color=ORANGE, alpha=0.12, lw=0)
+    ax.text(2015, 103, "2015 fire", ha="center", fontsize=9.5, color=INK2)
+    ax.text(2012, 72, "Before the fire, all three\ngroups were ~98% forest", ha="center", fontsize=9.5, color=INK2)
+    ax.set_xlim(2009.6, 2033.5); ax.set_ylim(0, 108)
+    ax.set_xticks([2010, 2012, 2014, 2016, 2018, 2020, 2022, 2024])
+    ax.set_ylabel("Still forest (% of points in the group)")
+    headline(fig, "Forest that burned lost most of its forest cover, and burning again made it worse",
+             "All land that was forest in 2014. Each line = % of that group's points mapped as forest that year "
+             "(e.g. 26% = 26 of every 100 points).")
+    layout(fig)
+    fig.savefig(out / "F3_forest_remaining_split.png"); plt.close(fig)
+    pd.DataFrame(rows).to_csv(out / "F3_forest_remaining_split.csv", index=False)
+
+
+def f3b_v2(df, out):
+    """Two panels (forest in 2014, scrub in 2014). Each bar = 100% of that group; colours = what it was in 2024."""
+    d = nat(df)
+    cls = [("Forest", [1]), ("Scrub", [2]), ("Oil palm", [3]), ("Other", [4, 5, 6])]
+    fig, axes = plt.subplots(1, 2, figsize=(11, 5.3), sharey=True)
+    rows = []
+    for ax, (code, start) in zip(axes, [(1, "forest"), (2, "scrub")]):
+        for x, (grp, lab) in enumerate([("burned", "Burned\nin 2015"), ("unburned", "Did not burn\n(comparable)")]):
+            g = d[(d.lc_2014 == code) & (d.group == grp)]
+            bottom = 0
+            for name, codes in cls:
+                v = wshare(g, g.s_2024.isin(codes))[0]
+                ax.bar(x, v, bottom=bottom, width=0.6, color=C[name], edgecolor="white", lw=1.5)
+                if v >= 5:
+                    ax.text(x, bottom + v / 2, f"{v:.0f}%", ha="center", va="center", fontsize=11,
+                            color="white" if name != "Other" else INK, weight="bold")
+                elif v >= 1.5:
+                    ax.text(x + 0.32, bottom + v / 2, f"{v:.0f}% {name.lower()}", ha="left", va="center",
+                            fontsize=9.5, color=C[name] if name != "Other" else INK2, weight="bold")
+                rows.append(dict(start_2014=start, group=grp, land_cover_2024=name, pct=round(v, 1)))
+                bottom += v
+            ns = ns if x else []
+            ns.append(len(g))
+        ax.set_xticks([0, 1], [f"Burned in 2015\n(n = {ns[0]:,})", f"Did not burn, comparable\n(n = {ns[1]:,})"], fontsize=10.5)
+        ax.set_title(f"Land that was {start} in 2014", fontsize=12)
+        ax.set_ylim(0, 100); ax.grid(False); ax.set_xlim(-0.6, 1.6)
+    axes[0].set_ylabel("% of the group's points in 2024")
+    hs = [plt.Rectangle((0, 0), 1, 1, color=C[c]) for c, _ in cls]
+    fig.legend(hs, [c for c, _ in cls], ncol=4, loc="lower center", bbox_to_anchor=(0.5, -0.04), fontsize=10.5)
+    headline(fig, "Ten years on: burned forest was mostly scrub, while burned scrub simply stayed scrub",
+             "Each bar = all points in that group (100%). Colours show what that land was in 2024.\n"
+             "Read: of the forest that burned in 2015, 55 in every 100 points were scrub by 2024.")
+    layout(fig)
+    fig.subplots_adjust(bottom=0.2)
+    fig.savefig(out / "F3b_landcover_2024.png"); plt.close(fig)
+    pd.DataFrame(rows).to_csv(out / "F3b_landcover_2024.csv", index=False)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("csv", nargs="+")
@@ -449,5 +520,5 @@ if __name__ == "__main__":
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(exist_ok=True, parents=True)
     df = match(load(a.csv))
-    f1(a.fullres, a.grid, out); f2(df, out); f3(df, out); f3a(df, out); f3b(df, out); f4(df, out); f5(df, out); f6(df, out); f6s(df, out)
+    f1(a.fullres, a.grid, out); f2(df, out); f3(df, out); f3a(df, out); f3_split(df, out); f3b_v2(df, out); f4(df, out); f5(df, out); f6(df, out); f6s(df, out)
     print("saved to", out.resolve())

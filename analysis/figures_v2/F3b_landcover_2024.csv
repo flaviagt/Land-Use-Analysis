@@ -1,17 +1,17 @@
-group,land_cover_2024,pct
-"Forest, burned in 2015",Forest,21.0
-"Forest, burned in 2015",Scrub,55.3
-"Forest, burned in 2015",Oil palm,16.2
-"Forest, burned in 2015",Other,7.6
-"Forest, did not burn",Forest,75.6
-"Forest, did not burn",Scrub,9.4
-"Forest, did not burn",Oil palm,11.1
-"Forest, did not burn",Other,3.8
-"Scrub, burned in 2015",Forest,2.3
-"Scrub, burned in 2015",Scrub,82.0
-"Scrub, burned in 2015",Oil palm,4.1
-"Scrub, burned in 2015",Other,11.6
-"Scrub, did not burn",Forest,7.4
-"Scrub, did not burn",Scrub,76.2
-"Scrub, did not burn",Oil palm,5.9
-"Scrub, did not burn",Other,10.5
+start_2014,group,land_cover_2024,pct
+forest,burned,Forest,21.0
+forest,burned,Scrub,55.3
+forest,burned,Oil palm,16.2
+forest,burned,Other,7.6
+forest,unburned,Forest,75.6
+forest,unburned,Scrub,9.4
+forest,unburned,Oil palm,11.1
+forest,unburned,Other,3.8
+scrub,burned,Forest,2.3
+scrub,burned,Scrub,82.0
+scrub,burned,Oil palm,4.1
+scrub,burned,Other,11.6
+scrub,unburned,Forest,7.4
+scrub,unburned,Scrub,76.2
+scrub,unburned,Oil palm,5.9
+scrub,unburned,Other,10.5
