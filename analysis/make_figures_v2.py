@@ -193,8 +193,72 @@ def f3(df, out):
     headline(fig, "After the 2015 fire, burned forest mostly became scrub, while most matched unburned forest stayed forest",
              "% of points in each land cover, every year. Shaded = 95% interval; orange band = 2015 fire year. Y-axes differ by panel.")
     layout(fig)
-    fig.savefig(out / "F3_landcover_every_year.png"); plt.close(fig)
+    fig.savefig(out / "F3_backup_detail_all_classes.png"); plt.close(fig)
     pd.DataFrame(rows).to_csv(out / "F3_landcover_every_year.csv", index=False)
+
+
+# --------------------------------------------------------------------------- F3 simple (one message each)
+def f3a(df, out):
+    """One message: how much burned forest was still forest, year by year."""
+    d = nat(df); sub = d[d.lc_2014 == 1]
+    fig, ax = plt.subplots(figsize=(10, 4.8))
+    ends = {}
+    for grp, col, ls, lab in [("unburned", GREY, "--", "Comparable forest that did not burn"),
+                              ("burned", ORANGE, "-", "Forest that burned in 2015")]:
+        g = sub[sub.group == grp]
+        m, h = series(g, 1)
+        ax.fill_between(YEARS, m - h, m + h, color=col, alpha=0.15, lw=0)
+        ax.plot(YEARS, m, ls, color=col, lw=3)
+        ax.text(2024.3, m[-1], f"{m[-1]:.0f}%  {lab}", color=col, va="center", fontsize=11, weight="bold")
+        ends[grp] = m
+    i16 = YEARS.index(2016)
+    ax.annotate(f"{ends['burned'][i16]:.0f}% still forest\none year after the fire", (2016, ends["burned"][i16]),
+                (2017.2, 52), fontsize=10, color=INK, arrowprops=dict(arrowstyle="-", color=INK2, lw=0.8))
+    ax.axvspan(2014.5, 2015.5, color=ORANGE, alpha=0.12, lw=0)
+    ax.text(2015, 103, "2015 fire", ha="center", fontsize=9.5, color=INK2)
+    ax.set_xlim(2009.6, 2031); ax.set_ylim(0, 108)
+    ax.set_xticks([2010, 2012, 2014, 2016, 2018, 2020, 2022, 2024])
+    ax.set_ylabel("% of land that is forest")
+    nb, nu = (sub.group == "burned").sum(), (sub.group == "unburned").sum()
+    headline(fig, "Burned forest lost most of its forest cover within two years, and little has come back",
+             f"Land that was forest in 2014 (burned n = {nb:,}; comparable unburned n = {nu:,}). Shaded = 95% interval.")
+    layout(fig)
+    fig.savefig(out / "F3_forest_remaining.png"); plt.close(fig)
+
+
+def f3b(df, out):
+    """One message: what the land was in 2024, burned vs comparable, for forest and scrub."""
+    d = nat(df)
+    groups = [(1, "burned", "Forest, burned in 2015"), (1, "unburned", "Forest, did not burn"),
+              (2, "burned", "Scrub, burned in 2015"), (2, "unburned", "Scrub, did not burn")]
+    cls = [("Forest", lambda t: t.s_2024 == 1), ("Scrub", lambda t: t.s_2024 == 2),
+           ("Oil palm", lambda t: t.s_2024 == 3), ("Other", lambda t: ~t.s_2024.isin([1, 2, 3]))]
+    fig, ax = plt.subplots(figsize=(11, 4.4))
+    ypos = [3.3, 2.3, 1.0, 0.0]
+    rows = []
+    for yv, (code, grp, lab) in zip(ypos, groups):
+        g = d[(d.lc_2014 == code) & (d.group == grp)]
+        left = 0
+        for cname, fn in cls:
+            v = wshare(g, fn(g))[0]
+            ax.barh(yv, v, left=left, height=0.72, color=C[cname], edgecolor="white", lw=1.5)
+            if v >= 4:
+                ax.text(left + v / 2, yv, f"{v:.0f}%", ha="center", va="center", fontsize=10.5,
+                        color="white" if cname != "Other" else INK, weight="bold")
+            rows.append(dict(group=lab, land_cover_2024=cname, pct=round(v, 1)))
+            left += v
+    ax.set_yticks(ypos, [g[2] for g in groups], fontsize=11)
+    for yv, (_, grp, _) in zip(ypos, groups):
+        ax.get_yticklabels()[ypos.index(yv)].set_color(ORANGE if grp == "burned" else GREY)
+    ax.set_xlim(0, 100); ax.set_xlabel("% of land in 2024"); ax.grid(False)
+    ax.spines["left"].set_visible(False); ax.tick_params(axis="y", length=0)
+    hs = [plt.Rectangle((0, 0), 1, 1, color=C[c]) for c, _ in cls]
+    ax.legend(hs, [c for c, _ in cls], ncol=4, loc="upper center", bbox_to_anchor=(0.5, -0.18), fontsize=10)
+    headline(fig, "By 2024, burned forest was mostly scrub; burned scrub stayed scrub",
+             "What the land was in 2024, by what it was in 2014 and whether it burned in 2015 (comparable unburned land is matched).")
+    layout(fig)
+    fig.savefig(out / "F3b_landcover_2024.png"); plt.close(fig)
+    pd.DataFrame(rows).to_csv(out / "F3b_landcover_2024.csv", index=False)
 
 
 # --------------------------------------------------------------------------- F4
@@ -355,5 +419,5 @@ if __name__ == "__main__":
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(exist_ok=True, parents=True)
     df = match(load(a.csv))
-    f1(a.fullres, a.grid, out); f2(df, out); f3(df, out); f4(df, out); f5(df, out); f6(df, out)
+    f1(a.fullres, a.grid, out); f2(df, out); f3(df, out); f3a(df, out); f3b(df, out); f4(df, out); f5(df, out); f6(df, out)
     print("saved to", out.resolve())

@@ -1,0 +1,17 @@
+group,land_cover_2024,pct
+"Forest, burned in 2015",Forest,21.0
+"Forest, burned in 2015",Scrub,55.3
+"Forest, burned in 2015",Oil palm,16.2
+"Forest, burned in 2015",Other,7.6
+"Forest, did not burn",Forest,75.6
+"Forest, did not burn",Scrub,9.4
+"Forest, did not burn",Oil palm,11.1
+"Forest, did not burn",Other,3.8
+"Scrub, burned in 2015",Forest,2.3
+"Scrub, burned in 2015",Scrub,82.0
+"Scrub, burned in 2015",Oil palm,4.1
+"Scrub, burned in 2015",Other,11.6
+"Scrub, did not burn",Forest,7.4
+"Scrub, did not burn",Scrub,76.2
+"Scrub, did not burn",Oil palm,5.9
+"Scrub, did not burn",Other,10.5
